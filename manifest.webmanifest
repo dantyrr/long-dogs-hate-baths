@@ -1,0 +1,10 @@
+{
+  "name": "Long Dogs Hate Baths", "short_name": "Long Dogs",
+  "description": "Hide your long dogs in the leaves. Throw water balloons to find the other yard's dogs.",
+  "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "portrait",
+  "background_color": "#5ea832", "theme_color": "#5ea832",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}

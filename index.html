@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Long Dogs Hate Baths</title>
+<meta name="claude:search" content="Long Dogs Hate Baths is a two-player pass-the-phone guessing game for kids. Each player hides very long plush dogs under leaf piles in their yard, then they take turns throwing water balloons to find the other player's dogs and give them a bath. Bright 3D cartoon look. Similar to sea-battle grid games and hide and seek.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="description" content="Hide your long dogs in the leaves. Throw water balloons to find the other yard's dogs. A pass-the-phone game for 2 players.">
+<meta name="theme-color" content="#5ea832">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Long Dogs">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icon-192.png">
+<link rel="apple-touch-icon" href="assets/icon-192.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<main id="app">
+
+<section id="title" class="layer">
+  <h1><img class="logo" src="assets/logo.webp" alt="Long Dogs Hate Baths" width="900" height="533"></h1>
+  <div class="menu">
+    <div id="loading" class="loading" role="status"><span><i></i></span>Waking up the dogs…</div>
+    <div id="buttons" class="stack" hidden>
+      <button class="btn big" id="resume" hidden>Keep playing</button>
+      <button class="btn big" id="new">Play</button>
+      <div class="row"><button class="btn white" id="how">How to play</button><button class="btn white square snd" aria-label="Sound"></button></div>
+    </div>
+  </div>
+</section>
+
+<section id="setup" class="layer sheetwrap" hidden>
+  <form class="sheet" id="setupform">
+    <h2>Who’s playing?</h2>
+    <label class="who orange"><img src="assets/yard/balloon_orange.webp" alt=""><input id="name0" maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Orange" aria-label="Orange player’s name"><b class="wins" id="wins0"></b></label>
+    <label class="who plum"><img src="assets/yard/balloon_plum.webp" alt=""><input id="name1" maxlength="10" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="done" placeholder="Purple" aria-label="Purple player’s name"><b class="wins" id="wins1"></b></label>
+    <fieldset class="yards">
+      <legend>Which yard?</legend>
+      <label><input type="radio" name="yard" value="small" id="yard-small"><span><b>Small</b>3 dogs, quick game</span></label>
+      <label><input type="radio" name="yard" value="big" id="yard-big" checked><span><b>Big</b>5 dogs, longer game</span></label>
+    </fieldset>
+    <button class="btn big">Hide the dogs</button>
+    <button type="button" class="link" data-home>Back</button>
+  </form>
+</section>
+
+<section id="howto" class="layer sheetwrap" hidden>
+  <div class="sheet">
+    <h2>How to play</h2>
+    <ol class="steps">
+      <li><img src="assets/dogs/bean_h_hide.webp" alt=""><p><b>Hide your dogs</b>Drag a dog to move it. Tap it to turn it. Then cover them all with leaves.</p></li>
+      <li><img src="assets/yard/balloon_orange.webp" alt=""><p><b>Throw 3 water balloons</b>Hit a dog and you get that balloon back. Then pass the phone.</p></li>
+      <li><img src="assets/dogs/bean_v_caught.webp" alt=""><p><b>Follow the clues</b>You’ll see a nose, a tummy or a butt. Where’s the rest of the dog?</p></li>
+      <li><span class="two"><img src="assets/tool_sprinkler.webp" alt=""><img src="assets/tool_carrot.webp" alt=""></span><p><b>Two free tricks a game</b>The sprinkler soaks 5 squares. The squeaky carrot makes nearby dogs bark.</p></li>
+      <li><img src="assets/bath.webp" alt=""><p><b>Bath time!</b>Find all the dogs in the other yard before yours are found.</p></li>
+    </ol>
+    <button class="btn big" data-home>Got it</button>
+  </div>
+</section>
+
+<section id="game" class="layer" hidden>
+  <canvas id="yard" aria-label="The yard. Slide your finger and let go to choose a square."></canvas>
+  <header>
+    <button class="round" id="home" aria-label="Home"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7M6 10v10h12V10"/></svg></button>
+    <h2 id="whose"></h2>
+    <button class="round snd" aria-label="Sound"></button>
+  </header>
+  <p id="msg" role="status"></p>
+  <div id="slot"></div>
+  <footer>
+    <div id="hidebar" class="row"><button class="btn white" id="shuffle">Shuffle</button><button class="btn" id="cover">Cover with leaves</button></div>
+    <div id="throwbar">
+      <div id="tray" aria-label="Dogs to find"></div>
+      <div class="kit">
+        <div id="balloons" role="img"></div>
+        <button class="tool" id="sprinkler" aria-pressed="false"><img src="assets/tool_sprinkler.webp" alt=""><span>Sprinkler</span></button>
+        <button class="tool" id="carrot" aria-pressed="false"><img src="assets/tool_carrot.webp" alt=""><span>Squeaky</span></button>
+      </div>
+    </div>
+    <button id="onward" class="btn big" hidden></button>
+  </footer>
+</section>
+
+<section id="pass" class="layer" hidden>
+  <div class="passbox">
+    <img id="passpic" alt="">
+    <h2 id="passto"></h2>
+    <p id="passwhy"></p>
+    <button class="btn big" id="ready"></button>
+  </div>
+</section>
+
+<section id="result" class="layer" hidden>
+  <div class="resultbox">
+    <img src="assets/bath.webp" alt="Five very long dogs in a bubble bath" width="900" height="745">
+    <h2 id="won"></h2>
+    <p id="wonwhy"></p>
+    <div id="tally"></div>
+    <button class="btn big" id="again">Play again</button>
+    <button class="link" data-home>Home</button>
+  </div>
+</section>
+
+</main>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
