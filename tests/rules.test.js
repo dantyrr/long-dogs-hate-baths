@@ -15,6 +15,8 @@ function ready(first = 0) {
 }
 const EMPTY = [6, 7, 8, 9, 12, 13, 14, 15, 18, 19, 20, 21, 24, 25];
 const ALL = SPOTS.flatMap((d) => R.cellsOf(d, 6));
+// Tosses at each square in turn, topping up the balloons so one player can keep going.
+const tossAll = (m, cells) => cells.map((c) => { m.balloons = R.BALLOONS; return R.toss(m, c); });
 const missOut = (m) => { while (m.balloons) R.toss(m, EMPTY.find((c) => !m.sides[1 - m.turn].open.includes(c))); };
 
 test('shuffled dogs always fit without overlapping', () => {
@@ -49,13 +51,13 @@ test('both players hide, then the first player throws', () => {
   for (const s of m.sides) assert.ok(Object.keys(s.finds).every((c) => !ALL.includes(+c)));
 });
 
-test('three misses end a turn; finding a dog costs nothing', () => {
+test('every throw uses a balloon, hit or miss, and three end the turn', () => {
   const m = ready();
-  assert.equal(R.toss(m, 0).hits[0].part, 'nose'); assert.equal(m.balloons, 3);
-  assert.equal(R.toss(m, 0), null, 'same square twice');
+  assert.equal(R.toss(m, 0).hits[0].part, 'nose'); assert.equal(m.balloons, 2, 'a hit uses one');
+  assert.equal(R.toss(m, 0), null, 'same square twice'); assert.equal(m.balloons, 2, 'a repeat does not');
   assert.equal(R.nextTurn(m), false, 'cannot pass early');
-  R.toss(m, 6); R.toss(m, 7);
-  assert.equal(R.toss(m, 8).turnDone, true);
+  assert.equal(R.toss(m, 6).turnDone, false); assert.equal(m.balloons, 1, 'so does a miss');
+  assert.equal(R.toss(m, 1).turnDone, true, 'a hit with the last balloon still ends the turn');
   assert.equal(R.toss(m, 9), null, 'no balloons left');
   assert.equal(R.sprinkle(m, 9), null); assert.equal(R.squeak(m, 9), null);
   assert.ok(R.nextTurn(m)); assert.equal(m.turn, 1); assert.equal(m.balloons, 3);
@@ -64,7 +66,7 @@ test('three misses end a turn; finding a dog costs nothing', () => {
 
 test('a dog is found on its last square', () => {
   const m = ready();
-  const got = R.cellsOf(SPOTS[0], 6).map((c) => R.toss(m, c).hits[0]);
+  const got = tossAll(m, R.cellsOf(SPOTS[0], 6)).map((r) => r.hits[0]);
   assert.deepEqual(got.map((h) => h.found), [false, false, false, true]);
   assert.equal(R.dogsLeft(m, 1).length, 2);
 });
@@ -79,21 +81,21 @@ test('the sprinkler soaks a plus, once, for free', () => {
 test('the squeaky carrot counts dogs still hiding nearby', () => {
   const m = ready();
   assert.deepEqual(R.squeak(m, 0), { cell: 7, n: 1 }); assert.equal(R.squeak(m, 0), null);
-  const k = ready(); [0, 1, 2].forEach((c) => R.toss(k, c));
+  const k = ready(); tossAll(k, [0, 1, 2]); k.balloons = 1;
   assert.equal(R.squeak(k, 0).n, 0, 'only soaked bits of Noodle are in that patch');
 });
 
 test('if the first player finishes, the second gets a last chance', () => {
-  const lose = ready(); let r; ALL.forEach((c) => { r = R.toss(lose, c); });
+  const lose = ready(), r = tossAll(lose, ALL).at(-1);
   assert.equal(r.over, false); assert.equal(r.turnDone, true); assert.equal(lose.lastChance, true);
   R.nextTurn(lose); missOut(lose); assert.equal(lose.winner, 0);
 
-  const tie = ready(); ALL.forEach((c) => R.toss(tie, c)); R.nextTurn(tie); ALL.forEach((c) => R.toss(tie, c));
+  const tie = ready(); tossAll(tie, ALL); R.nextTurn(tie); tossAll(tie, ALL);
   assert.equal(tie.phase, 'over'); assert.equal(tie.winner, 'tie');
 });
 
 test('if the second player finishes first they win straight away', () => {
-  const m = ready(1); missOut(m); R.nextTurn(m); ALL.forEach((c) => R.toss(m, c));
+  const m = ready(1); missOut(m); R.nextTurn(m); tossAll(m, ALL);
   assert.equal(m.winner, 0); assert.equal(R.toss(m, 6), null);
 });
 

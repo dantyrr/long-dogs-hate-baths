@@ -16,11 +16,11 @@ To put it online with GitHub Pages: **Settings > Pages > Deploy from a branch**,
 ## How a game goes
 
 1. **Hide.** Each player drags their dogs around the yard, taps a dog to turn it, then covers them with leaves and passes the phone.
-2. **Throw.** You get 3 water balloons a turn. Hit a dog and you get that balloon back. You see which part you hit (nose, tummy or butt), which is a clue to where the rest is.
+2. **Throw.** You get 3 water balloons a turn, and every throw uses one up. If you hit a dog, you see which part you hit (nose, tummy or butt), which is a clue to where the rest is.
 3. **Tricks.** Once a game each, for free: the sprinkler soaks a plus of 5 squares, and the squeaky carrot makes every dog hiding in a 3 by 3 patch bark.
 4. **Bath time.** Find every dog in the other yard to win. If the player who went first finishes first, the other player gets one last turn, so going first is not an advantage.
 
-The small yard (6 by 6, 3 dogs) is about 4 turns each. The big yard (8 by 8, 5 dogs) is about 7.
+The small yard (6 by 6, 3 dogs) is about 7 turns each. The big yard (8 by 8, 5 dogs) is about 12.
 
 Only the hiding step is secret. While throwing, the screen shows nothing the other player can't see, so the phone can also sit on the table between you. The game in progress, names and wins are saved on the phone.
 

@@ -12,7 +12,7 @@ export const YARDS = {
   small: { name: 'Small yard', size: 6, dogs: ['noodle', 'waffles', 'bean'] },
   big: { name: 'Big yard', size: 8, dogs: ['limo', 'noodle', 'waffles', 'pickle', 'bean'] },
 };
-export const BALLOONS = 3;                 // per turn; finding a dog gives the balloon back
+export const BALLOONS = 3;                 // per turn; every throw uses one, hit or miss
 export const FINDS = ['duck', 'sock', 'bone', 'ball', 'snail', 'gnome'];
 const FIND_SHARE = 0.3;                    // how many of the empty squares hide something silly
 
@@ -91,9 +91,8 @@ const playable = (m, cell) => m.phase === 'play' && m.balloons > 0 && Number.isI
 /** Throw one balloon at the other yard. Returns what it uncovered, or null if that square is already soaked. */
 export function toss(m, cell) {
   if (!playable(m, cell) || m.sides[1 - m.turn].open.includes(cell)) return null;
-  const hit = soak(m, cell);
-  if (!hit.dog) m.balloons--;
-  return settle(m, [hit]);
+  m.balloons--;
+  return settle(m, [soak(m, cell)]);
 }
 
 export function sprinklerCells(cell, size) {
